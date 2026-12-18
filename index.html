@@ -1,0 +1,390 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiltown menyu</title>
+<meta name="claude:search" content="Hiltown restoranının qiymətləri ilə birlikdə onlayn QR menyusu. Səhər yeməyi, salatlar, şorbalar, qazan yeməkləri, kabablar, balıq, pizza, pivə, içkilər və qəhvə bölmələrinə ayrılıb; hamısını bir yerdə də göstərmək və adla axtarmaq olur. Krem fon, tünd yaşıl lentlər və yaşıl xətlərlə hazırlanıb, mobil, planşet və kompüterdə işləyir.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700;800&family=Great+Vibes&display=swap">
+<style>
+:root {
+  /* Layout: a printed menu card. Green ribbon headings with gold edges, cream paper, dotted price leaders, one dish photo per section. */
+  --bg: #FBF5E4;
+  --surface: #FFFDF7;
+  --raised: #F3EAD0;
+  --ribbon: #023802;
+  --on-ribbon: #FBF1D2;
+  --gold: #2E6B2E;
+  --gold-ink: #1E5A1E;
+  --text: #16261A;
+  --muted: #586654;
+  --price: #023802;
+  --mark: #023802;
+  --line: rgba(2, 56, 2, .32);
+  --line-soft: rgba(2, 56, 2, .16);
+  --bar: rgba(251, 245, 228, .94);
+  --glow: rgba(46, 107, 46, .14);
+  --f-head: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-script: 'Great Vibes', 'Brush Script MT', cursive;
+  color-scheme: light;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.55 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap {
+  width: 100%; max-width: 1180px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.pr, .opt b, .setprice { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<style>
+.hero { position: relative; overflow: clip; padding-top: calc(env(safe-area-inset-top, 0px) + clamp(24px, 5vw, 64px)); }
+.hero::before { content: ""; position: absolute; inset: -30% -10% auto -10%; height: 130%; background: radial-gradient(55% 50% at 20% 35%, var(--glow), transparent 70%); pointer-events: none; }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.peaks { display: block; width: clamp(96px, 16vw, 150px); height: auto; margin-bottom: 10px; color: var(--gold); }
+.mark { margin: 0; font: 800 clamp(2.9rem, 10.5vw, 6.2rem)/1 var(--f-head); letter-spacing: .02em; color: var(--mark); }
+.mark small { display: flex; align-items: center; gap: 14px; margin-top: 14px; font: 600 clamp(.78rem, 2.2vw, 1.05rem)/1 var(--f-body); letter-spacing: .3em; text-transform: uppercase; color: var(--gold-ink); }
+.mark small::before, .mark small::after { content: ""; height: 2px; width: clamp(24px, 6vw, 56px); background: var(--gold); }
+.lede { max-width: 32rem; margin: 22px 0 0; color: var(--muted); font-size: 1.05rem; text-wrap: pretty; }
+.stats { display: inline-block; margin: 18px 0 0; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font: 600 .82rem/1 var(--f-body); letter-spacing: .05em; color: var(--gold-ink); }
+.window { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border: 3px solid var(--gold); border-radius: 14px; box-shadow: 0 14px 40px rgba(2, 40, 2, .22); }
+.window img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rule { height: 3px; margin-top: clamp(26px, 5vw, 52px); background: linear-gradient(90deg, transparent, var(--gold) 14%, var(--gold) 86%, transparent); }
+@media (max-width: 820px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="brand">
+      <svg class="peaks" viewBox="0 0 100 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 31 L33 5 L52 22 L66 12 L97 31"/></svg>
+      <h1 class="mark">HILTOWN<small>Restoran · Menyu</small></h1>
+      <p class="lede">Səhər yeməyindən kababa, pizzadan qəhvəyə qədər bütün menyu qiymətləri ilə burada. Bölmə seçin və ya adla axtarın. Qiymətlər manatla (₼) göstərilib.</p>
+      <p class="stats" id="stats"></p>
+    </div>
+    <figure class="window"><img src="img/hero.jpg" alt="Hiltown restoranının gecə işıqlandırılmış girişi" width="1100" height="678"></figure>
+  </div>
+  <div class="wrap"><div class="rule"></div></div>
+</header>
+
+<style>
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bar); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.bar-in { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
+.tabs { flex: 1; min-width: 0; display: flex; gap: 8px; padding-block: 2px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: 600 .84rem/1 var(--f-body); text-decoration: none; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.tab span { font-weight: 500; font-size: .72rem; opacity: .65; }
+.tab:hover { border-color: var(--gold); }
+.tab[aria-current] { background: var(--ribbon); border-color: var(--gold); color: var(--on-ribbon); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--gold); }
+.search { position: relative; flex: 0 0 min(270px, 34%); }
+.search svg { position: absolute; left: 15px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--gold-ink); pointer-events: none; }
+.search input { width: 100%; height: 42px; padding: 0 16px 0 42px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font: 400 1rem var(--f-body); }
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--glow); }
+@media (max-width: 760px) {
+  .bar-in { flex-direction: column; align-items: stretch; gap: 8px; padding-block: 8px; }
+  .search { order: -1; flex: none; }
+  .search input { height: 40px; }
+}
+</style>
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <nav class="tabs" id="tabs" aria-label="Menyu bölmələri"></nav>
+    <label class="search">
+      <span class="sr">Menyuda axtar</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Menyuda axtar" autocomplete="off" enterkeyhint="search">
+    </label>
+  </div>
+</div>
+
+<style>
+main { padding-block: 0 clamp(44px, 8vw, 84px); scroll-margin-top: calc(var(--bar-h, 120px) + env(safe-area-inset-top, 0px) + 8px); }
+.note { margin: 28px 0 0; color: var(--muted); font-size: .95rem; }
+.cat { padding-top: clamp(34px, 6vw, 64px); animation: rise .5s ease-out both; }
+.cat + .cat { margin-top: clamp(30px, 5vw, 56px); border-top: 1px solid var(--line); }
+@keyframes rise { from { transform: translateY(10px); } to { transform: none; } }
+.cat-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 340px); gap: clamp(16px, 3vw, 32px); align-items: center; margin-bottom: 26px; }
+.cat-count { margin: 0 0 12px; font: 700 .75rem/1 var(--f-body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); }
+.cat h2 { display: inline-block; margin: 0; padding: .3em .85em .34em; border: 2px solid var(--gold); border-radius: 16px; background: var(--ribbon); color: var(--on-ribbon); font: 700 clamp(1.4rem, 3.6vw, 2.3rem)/1.15 var(--f-head); text-wrap: balance; box-shadow: 0 6px 18px rgba(2, 56, 2, .22); }
+.cat-img { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; border: 2px solid var(--gold); border-radius: 18px; background: var(--surface); box-shadow: 0 10px 28px rgba(2, 40, 2, .16); }
+.cat-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) {
+  .cat-head { grid-template-columns: minmax(0, 1fr); }
+  .cat-img { order: -1; aspect-ratio: 16 / 9; }
+}
+.group + .group { margin-top: 30px; }
+.group h3 { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; font: 700 .82rem/1.2 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
+.group h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.it { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 70px; padding: 10px 14px; border: 0; border-radius: 18px; background: var(--surface); box-shadow: 0 6px 20px rgba(2, 40, 2, .13); transition: box-shadow .2s, transform .2s; }
+.it:hover { box-shadow: 0 10px 26px rgba(2, 40, 2, .2); transform: translateY(-2px); }
+.nm { min-width: 0; font-weight: 700; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+.chip { display: inline-block; margin-left: 8px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; font: 600 .7rem/1.4 var(--f-body); font-style: normal; color: var(--gold-ink); white-space: nowrap; vertical-align: 1px; }
+.lead { display: none; }
+.pr { flex: none; font: 800 1.2rem/1.1 var(--f-head); color: var(--price); white-space: nowrap; }
+.it.multi { gap: 8px; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.opt { padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: .84rem; color: var(--muted); white-space: nowrap; }
+.opt b { margin-left: 4px; font: 700 .95rem var(--f-head); color: var(--price); }
+.sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.set { min-width: 0; overflow: hidden; border: 2px solid var(--gold); border-radius: 18px; background: var(--surface); }
+.set-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; background: var(--ribbon); color: var(--on-ribbon); }
+.set-top strong { display: block; font: 700 1.2rem/1.2 var(--f-head); }
+.set-top span { display: inline-block; margin-top: 8px; padding: 3px 12px; border: 1px solid rgba(251, 241, 210, .55); border-radius: 999px; font: 600 .78rem/1.4 var(--f-body); color: var(--on-ribbon); }
+.setprice { flex: none; padding: 8px 14px; border-radius: 14px; background: var(--on-ribbon); color: var(--ribbon); font: 800 1.5rem/1 var(--f-head); white-space: nowrap; }
+.set-body { display: grid; gap: 16px; padding: 18px; }
+.set h4 { margin: 0 0 8px; font: 700 .76rem/1.2 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
+.set ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.set li { position: relative; padding-left: 26px; }
+.set li::before { content: ""; position: absolute; left: 3px; top: .38em; width: 6px; height: 11px; border: solid var(--price); border-width: 0 2.5px 2.5px 0; rotate: 40deg; }
+.set p { margin: 0; padding: 10px 14px; border-radius: 10px; background: var(--raised); color: var(--muted); font-size: .9rem; }
+.empty { margin: 48px 0 0; padding: 36px 20px; border: 1px dashed var(--line); border-radius: 16px; text-align: center; color: var(--muted); }
+.empty strong { display: block; margin-bottom: 6px; color: var(--text); font: 700 1.2rem var(--f-head); }
+.empty button { margin-top: 16px; padding: 10px 18px; border: 1px solid var(--ribbon); border-radius: 999px; background: transparent; color: var(--price); font: 600 .85rem var(--f-body); cursor: pointer; }
+.empty button:hover { background: var(--ribbon); color: var(--on-ribbon); }
+</style>
+<main class="wrap" id="menu" aria-live="polite"></main>
+
+<style>
+.foot { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); text-align: center; }
+.nus { margin: 26px 0 4px; font: 400 clamp(2.2rem, 6vw, 3.2rem)/1.2 var(--f-script); color: var(--mark); }
+.foot small { color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font: 600 .74rem var(--f-body); }
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div class="rule" style="margin-top:0"></div>
+    <p class="nus">Nuş olsun!</p>
+    <small>Hiltown restoran</small>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var ALL = 'hamisi';
+  var IMG = 'img/';
+  var CUR = '\u00A0\u20BC';
+
+  // I(name, price, extras). price: number | [alt, alt] | [[label, value], ...]. c: small note beside the name.
+  var I = function (n, p, o) { var r = { n: n, p: p }; if (o) { r.c = o; } return r; };
+
+  var MENU = [
+    { id: 'seher', title: 'Səhər yeməyi', img: 'seher', groups: [
+      { name: 'Milli səhər süfrəsi', sets: [
+        { t: 'Milli Səhər Süfrəsi', who: '2 nəfərlik', p: 19.99,
+          inc: ['Pendir çeşidləri', 'Qaymaq, bal, mürəbbə', 'Kərə yağı, zeytun', 'Pomidor, xiyar, göyərti', '2 ədəd qaynadılmış yumurta', 'Çay (dəmlikdə)'],
+          main: ['Pomidor-yumurta', 'Sucuqlu yumurta', 'Göyərti küküsü'], note: 'İstəyə görə seçim edə bilərsiniz.' },
+        { t: 'Milli Səhər Süfrəsi', who: '4 nəfərlik', p: 35.99,
+          inc: ['Pendir çeşidləri', 'Qaymaq, bal, mürəbbə', 'Kərə yağı, zeytun', 'Pomidor, xiyar, göyərti', '4 ədəd qaynadılmış yumurta', 'Çay (dəmlikdə)'],
+          main: ['Pomidor-yumurta', 'Sucuqlu yumurta', 'Göyərti küküsü'], note: 'İstəyə görə seçim edə bilərsiniz.' }
+      ] },
+      { name: 'İsti yeməklər', items: [I('Pomidor-yumurta', 5), I('Sucuqlu yumurta', 5), I('Göyərti küküsü', 5), I('Qızardılmış kolbasa', 5)] },
+      { name: 'Əlavələr', items: [I('Pendir assortisi', 5), I('Qaymaq', 3), I('Bal', 3), I('Mürəbbə çeşidləri', 3), I('Kərə yağı', 3), I('Zeytun', 3)] },
+      { name: 'Çay və qəhvə', items: [I('Çay (dəmlikdə)', 5), I('Americano', 4), I('Cappuccino', 5), I('Latte', 5)] }
+    ] },
+    { id: 'soyuq', title: 'Soyuq qəlyanaltılar və salatlar', img: 'salat', groups: [
+      { items: [I('Hiltown salatı', 5), I('Döyməc', 3), I('Acika', 2), I('Mal pendiri', 2), I('Qoyun pendiri', 3), I('Motal pendiri', 3), I('Pendir assortisi', 5), I('Suzma', 1), I('Qatıq', 1), I('Sezar salatı', 5), I('Krevetkalı Sezar salatı', 10), I('Mimoza salatı', 4), I('Şuba salatı', 4), I('Qaymaqlı toyuq salatı', 5), I('Xırt-xırt badımcan salatı', 5), I('Paytaxt salatı', 4), I('Vişnəli pomidor salatı', 4), I('Manqal salatı', 5), I('Sparja', 5), I('Çoban salatı', 4), I('Xiyar-pomidor salatı', 2), I('Xiyar turşusu', 2), I('Kələm turşusu', 2), I('Pomidor turşusu', 2), I('Turşu assortisi', 5), I('Marinadlı zeytun', 4), I('Alça turşusu', 2), I('Göyərti', 2)] }
+    ] },
+    { id: 'sorbalar', title: 'Şorbalar', img: 'sorba', groups: [
+      { items: [I('Mərci şorbası', 5), I('Toyuq şorbası', 5), I('Hindüşka şorbası', 5), I('Lobya şorbası (Qaxac əti ilə)', 6), I('Düşbərə', 5)] }
+    ] },
+    { id: 'qazan', title: 'Qazan yeməkləri', img: 'qazan', groups: [
+      { items: [I('Çolpa tabaka', 16), I('Çolpa çığırtması', 18), I('Sacda can əti', 27), I('Sacda quzu əti', 25), I('Sacda toyuq', 22), I('Tuşonka', 9), I('Şirəli dana əti', 9), I('Maça quzu', 9), I('Limonlu maça', 9), I('Buğlama', 8)] }
+    ] },
+    { id: 'kabablar', title: 'Kabablar', img: 'kabab', groups: [
+      { items: [I('Antrikot', 9), I('Quzu tikəsi', 8), I('Lülə kabab', 8), I('Bastırma', 9), I('Koroğlu', 9), I('Quzu ağ əti', 9), I('Şapalaq dana', [9, 18], 'çəkisinə görə'), I('Hindüşka', 10), I('Hindüşka içalatı', 9), I('Toyuq', 7), I('Ciyər-quyruq', 8), I('Kartof-quyruq', 5), I('İçalat', 7), I('Qaban koreykası', [7, 14], 'çəkisinə görə'), I('Qaban tikəsi', 7)] },
+      { name: 'Təndir kababları', items: [I('Səbət', 35, '1 kq'), I('Quzu qolu', 35, '1 kq'), I('Turşulu çolpa', 20)] }
+    ] },
+    { id: 'baliq', title: 'Balıq kabablları', img: 'baliq', groups: [
+      { items: [I('Forel', 10), I('Belamur', 8), I('Sazan', 8), I('Naxa', 10), I('Çipura', 20, '400 qram'), I('Asetrin', 20), I('Krevetka', 15)] },
+      { name: 'Qaymaqlı balıqlar', items: [I('Qaymaqlı forel', 12), I('Qaymaqlı asetrin', 25)] },
+      { name: 'Qızartmalar', items: [I('Belamur qızartması', 8), I('Sazan qızartması', 8), I('Naxa qızartması', 10), I('Çipura qızartması', 20, '400 qram'), I('Asetrin qızartması', 20)] }
+    ] },
+    { id: 'pizza', title: 'Pizza menyusu', tab: 'Pizza', img: 'pizza', groups: [
+      { name: 'Pizza', items: [I('Margarita', 8), I('Classic Margarita', 9), I('Sosisli', 12), I('Tərəvəzli', 12), I('Pepperoni', 12), I('Toyuq Pizza', 12), I('Mexicano', 13), I('Toyuq BBQ', 13), I('Ceaser', 14), I('Qarışıq', 15), I('Hiltown Special Pizza', 17)] },
+      { name: 'Pizza ilə içkilər', d: 2, items: [I('Coca Cola', 2.5), I('Fanta', 2.5), I('Sprite', 2.5), I('Schweppes', 3.5)] },
+      { name: 'Yan menyular', d: 2, items: [I('Fries (Kartof qızartması)', 2.5), I('Nuggets', 5), I('Nuggets + Fries', 7), I('Mayonez', 1), I('Ketchup', 1), I('BBQ sousu', 1.5), I('Sweet Chilli sousu', 1.5)] }
+    ] },
+    { id: 'pive', title: 'Pivə və məzələr', tab: 'Pivə', img: 'pive', groups: [
+      { name: 'Pivələr', d: 2, items: [I('NZS', [['0,33 L', 2.2], ['0,5 L', 2.7]]), I('Xırdalan (sadə)', [['0,33 L', 2.5], ['0,5 L', 3]]), I('Xırdalan (süzülməmiş)', [['0,33 L', 2.5], ['0,5 L', 3]])] },
+      { name: 'Pivə məzələri', items: [I('Noxud', 2), I('Tempura noxud', 3), I('Saçaq pendiri', 4), I('Qızardılmış saçaq pendiri', 5), I('Çips', 4), I('Suxarik', 3)] },
+      { name: 'Qəlyanaltılar', items: [I('Pətənə (sadə)', 5), I('Pətənə (vişnə sousunda)', 6), I('Toyuq boğazı (sadə)', 4), I('Toyuq boğazı (vişnə sousunda)', 5), I('Pendirli qrenki', 5), I('Göbələk çipsi', 4), I('Krevetka çay', 10), I('Krevetka okean', 15)] }
+    ] },
+    { id: 'ickiler', title: 'İçkilər', img: 'ickiler', groups: [
+      { name: 'Sərin içkilər', items: [I('Kola', 3), I('Fanta', 3), I('Sprite', 3), I('Kola (bankada)', 2.5), I('Fanta (bankada)', 2.5), I('Sprite (bankada)', 2.5), I('Qax suyu (qazlı)', 2), I('Qax suyu (qazsız)', 1), I('Kompot', 4), I('Red Bull', 5)] },
+      { name: 'Spirtli içkilər · yerli', items: [
+        I('Banket', [['0,5 L', 16], ['0,7 L', 19], ['1 L', 22]]),
+        I('Orqanik', [['0,5 L', 16], ['0,7 L', 19], ['1 L', 22]]),
+        I('101', [['0,5 L', 16], ['0,7 L', 19], ['1 L', 22]])] },
+      { name: 'Spirtli içkilər · xarici', items: [
+        I('Absolut', [['0,5 L', 55], ['0,7 L', 65], ['1 L', 75]]),
+        I('Finlandia', [['0,5 L', 55], ['0,7 L', 65], ['1 L', 70]]),
+        I('Olmeca tekilası', [['0,5 L', 55], ['0,7 L', 65], ['1 L', 75]]),
+        I('Jack Daniel\u2019s', [['0,5 L', 60], ['0,7 L', 70], ['1 L', 80]]),
+        I('Jägermeister', [['0,5 L', 55], ['0,7 L', 65], ['1 L', 75]]),
+        I('Jameson', [['0,5 L', 60], ['0,7 L', 70], ['1 L', 80]])] },
+      { name: 'Şərablar', items: [I('Meysəri qırmızı şərab', 35), I('Meysəri ağ şərab', 35), I('Ev şərabı (İzabella)', 8), I('Ev şərabı (Gürcü)', 5)] }
+    ] },
+    { id: 'qehve', title: 'Qəhvə və limonadlar', tab: 'Qəhvə', img: 'qehve', groups: [
+      { name: 'Qəhvə', d: 2, items: [I('Espresso', 2.5), I('Double Espresso', 3), I('Cafe Latte', 4), I('Americano', 3.5), I('Cappuccino', 4), I('Macchiato', 4), I('Flat White', 4), I('Raf', 5), I('Spanish Latte', 5), I('Mocha Coffee', 5), I('Hot Chocolate', 5), I('Affogato', 5)] },
+      { name: 'Buzlu qəhvə', d: 2, items: [I('Iced Americano', 4), I('Iced Latte', 4), I('Iced Mocha', 4), I('Iced Raf', 5.5), I('Strawberry Latte', 5.5), I('Iced Ocean Latte', 5.5), I('Iced Roze Latte', 5.5)] },
+      { name: 'Limonadlar', d: 2, items: [I('Strawberry', 4), I('Coconut', 4), I('Nar', 4), I('Armud', 4), I('Banan', 4), I('Ananas', 4), I('Qarağat', 4), I('Kiwi', 4), I('Alma', 4), I('Qarpız', 4), I('Mojito', 5), I('Strawberry Mojito', 5), I('Kiwi Mojito', 5), I('Moruq Mojito', 5), I('Multi Vitamin', 5), I('Mango Passion Fruit', 5.5)] }
+    ] }
+  ];
+
+  // Section order follows the printed menu pages, top to bottom.
+  var ORDER = ['soyuq', 'seher', 'sorbalar', 'pizza', 'qazan', 'baliq', 'pive', 'ickiler', 'kabablar', 'qehve'];
+  MENU.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
+
+  var tabsEl = document.getElementById('tabs');
+  var mainEl = document.getElementById('menu');
+  var barEl = document.getElementById('bar');
+  var q = document.getElementById('q');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var esc = function (s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var FOLD = { 'ə': 'e', 'ı': 'i', 'ö': 'o', 'ü': 'u', 'ç': 'c', 'ş': 's', 'ğ': 'g' };
+  var norm = function (s) {
+    return String(s).toLocaleLowerCase('az')
+      .replace(/[əıöüçşğ]/g, function (c) { return FOLD[c]; })
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  };
+  var fmt = function (v, d) { return (d || !Number.isInteger(v)) ? v.toFixed(2) : String(v); };
+  var size = function (g) { return (g.items ? g.items.length : 0) + (g.sets ? g.sets.length : 0); };
+  var countOf = function (c) { return c.groups.reduce(function (n, g) { return n + size(g); }, 0); };
+  var total = MENU.reduce(function (n, c) { return n + countOf(c); }, 0);
+
+  var hay = function (x) {
+    if (x.t) { return [x.t, x.who].concat(x.inc, x.main).join(' '); }
+    var lab = Array.isArray(x.p) && Array.isArray(x.p[0]) ? x.p.map(function (o) { return o[0]; }).join(' ') : '';
+    return x.n + ' ' + (x.c || '') + ' ' + lab;
+  };
+
+  document.getElementById('stats').textContent = MENU.length + ' bölmə · ' + total + ' çeşid';
+
+  var tabList = [{ id: ALL, label: 'Hamısı', n: total }].concat(MENU.map(function (c) {
+    return { id: c.id, label: c.tab || c.title, n: countOf(c) };
+  }));
+  tabsEl.innerHTML = tabList.map(function (t) {
+    return '<a class="tab" href="#' + t.id + '" data-id="' + t.id + '">' + esc(t.label) + '<span>' + t.n + '</span></a>';
+  }).join('');
+
+  function currentId() {
+    var h = location.hash.slice(1);
+    return MENU.some(function (c) { return c.id === h; }) ? h : ALL;
+  }
+
+  function itemHtml(it, d) {
+    var name = esc(it.n) + (it.c ? '<em class="chip">' + esc(it.c) + '</em>' : '');
+    if (Array.isArray(it.p) && Array.isArray(it.p[0])) {
+      return '<li class="it multi"><span class="nm">' + name + '</span><span class="opts">' +
+        it.p.map(function (o) { return '<span class="opt">' + esc(o[0]) + '<b>' + fmt(o[1], d) + CUR + '</b></span>'; }).join('') + '</span></li>';
+    }
+    var vals = Array.isArray(it.p) ? it.p : [it.p];
+    return '<li class="it"><span class="nm">' + name + '</span><span class="lead" aria-hidden="true"></span>' +
+      '<span class="pr">' + vals.map(function (v) { return fmt(v, d) + CUR; }).join(' / ') + '</span></li>';
+  }
+
+  function setHtml(s) {
+    var list = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    return '<article class="set"><div class="set-top"><div><strong>' + esc(s.t) + '</strong><span>' + esc(s.who) + '</span></div>' +
+      '<div class="setprice">' + fmt(s.p, true) + CUR + '</div></div><div class="set-body">' +
+      '<div><h4>Süfrəyə daxildir</h4>' + list(s.inc) + '</div>' +
+      '<div><h4>Əsas yemək seçimi</h4>' + list(s.main) + '</div>' +
+      '<p>' + esc(s.note) + '</p></div></article>';
+  }
+
+  function sectionHtml(c, groups, n) {
+    return '<section class="cat" id="s-' + c.id + '" aria-labelledby="h-' + c.id + '">' +
+      '<header class="cat-head"><div><p class="cat-count">' + n + ' çeşid</p><h2 id="h-' + c.id + '">' + esc(c.title) + '</h2></div>' +
+      '<figure class="cat-img"><img src="' + IMG + c.img + '.jpg" alt="" loading="lazy" decoding="async"></figure></header>' +
+      groups.map(function (x) {
+        var g = x.g;
+        var body = x.sets
+          ? '<div class="sets">' + x.sets.map(setHtml).join('') + '</div>'
+          : '<ul class="items">' + x.items.map(function (i) { return itemHtml(i, g.d); }).join('') + '</ul>';
+        return '<div class="group">' + (g.name ? '<h3>' + esc(g.name) + '</h3>' : '') + body + '</div>';
+      }).join('') + '</section>';
+  }
+
+  function render() {
+    var raw = q.value.trim();
+    var query = norm(raw);
+    var cur = query ? ALL : currentId();
+
+    Array.prototype.forEach.call(tabsEl.children, function (a) {
+      if (a.dataset.id === cur) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); }
+    });
+
+    var cats = cur === ALL ? MENU : MENU.filter(function (c) { return c.id === cur; });
+    var shown = 0;
+    var html = cats.map(function (c) {
+      var catHit = query && norm(c.title).indexOf(query) > -1;
+      var groups = c.groups.map(function (g) {
+        var gHit = catHit || (query && g.name && norm(g.name).indexOf(query) > -1);
+        var pick = function (a) { return query && !gHit ? a.filter(function (x) { return norm(hay(x)).indexOf(query) > -1; }) : a; };
+        return { g: g, items: g.items ? pick(g.items) : null, sets: g.sets ? pick(g.sets) : null };
+      }).filter(function (x) { return (x.items && x.items.length) || (x.sets && x.sets.length); });
+      if (!groups.length) { return ''; }
+      var n = groups.reduce(function (a, x) { return a + (x.items || x.sets).length; }, 0);
+      shown += n;
+      return sectionHtml(c, groups, n);
+    }).join('');
+
+    if (query && shown) {
+      html = '<p class="note">“' + esc(raw) + '” üzrə ' + shown + ' nəticə</p>' + html;
+    }
+    if (!shown) {
+      html = '<div class="empty"><strong>Heç nə tapılmadı</strong>“' + esc(raw) + '” adlı məhsul menyuda yoxdur. Başqa söz yoxlayın.<br><button type="button" id="clear">Axtarışı təmizlə</button></div>';
+    }
+    mainEl.innerHTML = html;
+
+    var active = tabsEl.querySelector('[aria-current]');
+    if (active) {
+      tabsEl.scrollTo({ left: active.offsetLeft - (tabsEl.clientWidth - active.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+
+  function toMenuTop() {
+    if (mainEl.getBoundingClientRect().top < barEl.getBoundingClientRect().bottom) {
+      mainEl.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+  function setBarHeight() { document.documentElement.style.setProperty('--bar-h', barEl.offsetHeight + 'px'); }
+
+  q.addEventListener('input', render);
+  q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { q.value = ''; render(); } });
+  mainEl.addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'clear') { q.value = ''; render(); q.focus(); }
+  });
+  window.addEventListener('hashchange', function () { render(); toMenuTop(); });
+  window.addEventListener('resize', setBarHeight);
+
+  render();
+  setBarHeight();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
