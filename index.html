@@ -416,6 +416,12 @@ body.in-menu main { padding-bottom: 40px; }
 :root[data-mode="night"] .cs-clear { background: #fff; color: #000; }
 .logo .hat { position: absolute; left: 50%; top: -64px; width: 150px; height: auto; translate: -26% 0; rotate: 14deg; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,.25)); }
 .home-tag { font-size: 1.05rem; }
+.snd { position: fixed; z-index: 36; left: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: rgba(60,60,60,.88); color: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.28); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.snd svg { width: 26px; height: 26px; }
+.snd .on { display: none; }
+.snd[aria-pressed="true"] .on { display: block; }
+.snd[aria-pressed="true"] .off { display: none; }
+body:not(.in-menu) .snd { display: none; }
 .cartbar, .csheet, .add, .mode:not(.mode-top) { display: none !important; }
 </style>
 <script src="thumbs.js"></script>
@@ -711,6 +717,30 @@ body.in-menu main { padding-bottom: 40px; }
   function cartVisible() { cartBar.style.display = isHome() ? 'none' : ''; }
   window.addEventListener('hashchange', cartVisible);
   cartRender(); cartVisible();
+
+  // Background music: the round button at the bottom left starts it; tapping again stops it.
+  (function music() {
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'snd'; btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Musiqini aç'); btn.title = 'Musiqi';
+    btn.innerHTML = '<svg class="off" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<svg class="on" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 6a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    document.body.appendChild(btn);
+    var au = new Audio('audio/musiqi.mp3'); au.loop = true; au.preload = 'auto'; try { au.load(); } catch (e) {}
+    function set(on) {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Musiqini söndür' : 'Musiqini aç');
+    }
+    btn.addEventListener('click', function () {
+      if (au.paused) {
+        var p = au.play();
+        set(true);
+        if (p && p.catch) { p.catch(function () { set(false); }); }
+      } else {
+        au.pause(); set(false);
+      }
+    });
+  })();
 
   setView();
   render();
