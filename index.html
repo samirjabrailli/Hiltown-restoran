@@ -71,6 +71,7 @@ body { transition: background-color .3s, color .3s; }
 </style>
 </head>
 <body>
+<script src="i18n.js"></script>
 
 <button class="mode" id="mode" type="button" aria-label="Gecə rejimi" title="Gecə rejimi">
   <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
@@ -83,10 +84,11 @@ body { transition: background-color .3s, color .3s; }
   function saved() { try { return localStorage.getItem('hiltown-mode'); } catch (e) { return null; } }
   function apply(m) {
     root.setAttribute('data-mode', m);
-    var label = m === 'night' ? 'Gündüz rejimi' : 'Gecə rejimi';
+    var label = HT.T(m === 'night' ? 'Gündüz rejimi' : 'Gecə rejimi');
     Array.prototype.forEach.call(document.querySelectorAll('.mode'), function (b) { b.setAttribute('aria-label', label); b.title = label; });
   }
   apply(saved() === 'night' ? 'night' : 'day');
+  HT.on(function () { apply(root.getAttribute('data-mode')); });
   document.addEventListener('DOMContentLoaded', function () { apply(root.getAttribute('data-mode')); });
   document.addEventListener('click', function (e) {
     if (!e.target.closest || !e.target.closest('.mode')) { return; }
@@ -129,32 +131,33 @@ body { transition: background-color .3s, color .3s; }
 body.in-menu .home, body.in-menu .mode-top { display: none; }
 body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.mode-top) { display: none; }
 </style>
-<section class="home" id="home" aria-label="Ana səhifə">
+<section class="home" id="home" aria-label="Ana səhifə" data-t-aria="Ana səhifə">
   <div class="home-top">
     <button class="mode mode-top" type="button" aria-label="Gecə rejimi" title="Gecə rejimi">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
+    <button class="lang-top" id="langBtn" type="button" aria-haspopup="dialog" aria-label="Dil" data-t-aria="Dil"></button>
     <div class="logo" aria-hidden="true">
       <svg class="peaks" viewBox="0 0 100 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 31 L33 5 L52 22 L66 12 L97 31"/></svg>
-      <b>HILTOWN</b><small>Restoran</small><svg class="hat" viewBox="0 0 220 170" aria-hidden="true"><defs><linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b2d"/><stop offset="1" stop-color="#b3150d"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient></defs><path d="M22 118 C30 60 80 14 140 10 C176 8 196 40 198 86 C200 100 196 112 190 124 C150 104 80 100 22 118 Z" fill="url(#hr)"/><path d="M60 40 C90 22 130 14 150 16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path d="M8 126 C12 106 28 100 50 104 C100 112 160 114 196 128 C204 140 192 156 174 154 C120 146 64 144 24 148 C10 148 4 138 8 126 Z" fill="url(#hw)" stroke="#cfcfcf" stroke-width="2"/><circle cx="196" cy="108" r="19" fill="url(#hw)" stroke="#cfcfcf" stroke-width="2"/></svg>
+      <b>HILTOWN</b><small data-t="Restoran">Restoran</small><svg class="hat" viewBox="0 0 220 170" aria-hidden="true"><defs><linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b2d"/><stop offset="1" stop-color="#b3150d"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient></defs><path d="M22 118 C30 60 80 14 140 10 C176 8 196 40 198 86 C200 100 196 112 190 124 C150 104 80 100 22 118 Z" fill="url(#hr)"/><path d="M60 40 C90 22 130 14 150 16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path d="M8 126 C12 106 28 100 50 104 C100 112 160 114 196 128 C204 140 192 156 174 154 C120 146 64 144 24 148 C10 148 4 138 8 126 Z" fill="url(#hw)" stroke="#cfcfcf" stroke-width="2"/><circle cx="196" cy="108" r="19" fill="url(#hw)" stroke="#cfcfcf" stroke-width="2"/></svg>
     </div>
   </div>
   <div class="wrap home-body">
-    <h1 class="home-name">Hiltown Restoran</h1>
+    <h1 class="home-name" data-t="Hiltown Restoran">Hiltown Restoran</h1>
     <p class="home-tag" id="tag" hidden></p>
     <a class="menu-card" href="#hamisi">
       <span class="mc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></span>
-      <span class="mc-txt"><strong>Menyuya baxın</strong><span id="stats"></span></span>
+      <span class="mc-txt"><strong data-t="Menyuya baxın">Menyuya baxın</strong><span id="stats"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </a>
     <section class="info" id="contact" hidden>
-      <h2>Bizimlə əlaqə saxlayın</h2>
+      <h2 data-t="Bizimlə əlaqə saxlayın">Bizimlə əlaqə saxlayın</h2>
       <div class="socials" id="socials"></div>
       <div id="crows"></div>
     </section>
     <section class="info" id="hours" hidden>
-      <h2>İş saatları</h2>
+      <h2 data-t="İş saatları">İş saatları</h2>
       <div id="hrows"></div>
     </section>
   </div>
@@ -170,20 +173,24 @@ body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.
   };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var row = function (k, v) { return '<div class="irow"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>'; };
-  if (INFO.tagline) { var t = document.getElementById('tag'); t.textContent = INFO.tagline; t.hidden = false; }
-  var rows = [['Telefon', INFO.phone], ['WhatsApp', INFO.whatsapp], ['Ünvan', INFO.address]].filter(function (r) { return r[1]; });
-  var socials = [['Instagram', INFO.instagram], ['TikTok', INFO.tiktok]];
-  document.getElementById('crows').innerHTML = rows.map(function (r) { return row(r[0] + ':', r[1]); }).join('');
-  document.getElementById('socials').innerHTML = socials.map(function (s) {
-    return /^https:\/\//.test(s[1])
-      ? '<a class="soc" href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[0] + '">' + ICONS[s[0]] + '</a>'
-      : '<span class="soc" role="img" aria-label="' + s[0] + '">' + ICONS[s[0]] + '</span>';
-  }).join('');
-  document.getElementById('contact').hidden = false;
-  if (INFO.hours) {
-    document.getElementById('hrows').innerHTML = row('Açıq saatlar', INFO.hours);
-    document.getElementById('hours').hidden = false;
+  var T = HT.T;
+  function fill() {
+    if (INFO.tagline) { var t = document.getElementById('tag'); t.textContent = T(INFO.tagline); t.hidden = false; }
+    var rows = [['Telefon', INFO.phone], ['WhatsApp', INFO.whatsapp], ['Ünvan', T(INFO.address)]].filter(function (r) { return r[1]; });
+    var socials = [['Instagram', INFO.instagram], ['TikTok', INFO.tiktok]];
+    document.getElementById('crows').innerHTML = rows.map(function (r) { return row(T(r[0]) + ':', r[1]); }).join('');
+    document.getElementById('socials').innerHTML = socials.map(function (s) {
+      return /^https:\/\//.test(s[1])
+        ? '<a class="soc" href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[0] + '">' + ICONS[s[0]] + '</a>'
+        : '<span class="soc" role="img" aria-label="' + s[0] + '">' + ICONS[s[0]] + '</span>';
+    }).join('');
+    document.getElementById('contact').hidden = false;
+    if (INFO.hours) {
+      document.getElementById('hrows').innerHTML = row(T('Açıq saatlar'), INFO.hours);
+      document.getElementById('hours').hidden = false;
+    }
   }
+  fill(); HT.on(fill);
 })();
 </script>
 
@@ -209,11 +216,11 @@ body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.
 </style>
 <div class="bar" id="bar">
   <div class="wrap bar-in">
-    <nav class="tabs" id="tabs" aria-label="Menyu bölmələri"></nav>
+    <nav class="tabs" id="tabs" aria-label="Menyu bölmələri" data-t-aria="Menyu bölmələri"></nav>
     <label class="search">
-      <span class="sr">Menyuda axtar</span>
+      <span class="sr" data-t="Menyuda axtar">Menyuda axtar</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Menyuda axtar" autocomplete="off" enterkeyhint="search">
+      <input id="q" type="search" placeholder="Menyuda axtar" data-t-ph="Menyuda axtar" autocomplete="off" enterkeyhint="search">
     </label>
   </div>
 </div>
@@ -273,8 +280,8 @@ main { padding-block: 0 clamp(44px, 8vw, 84px); scroll-margin-top: calc(var(--ba
 <footer class="foot">
   <div class="wrap">
     <div class="rule" style="margin-top:0"></div>
-    <p class="nus">Nuş olsun!</p>
-    <small>Hiltown restoran</small>
+    <p class="nus" data-t="Nuş olsun!">Nuş olsun!</p>
+    <small data-t="Hiltown restoran">Hiltown restoran</small>
   </div>
 </footer>
 
@@ -422,6 +429,20 @@ body.in-menu main { padding-bottom: 40px; }
 .snd[aria-pressed="true"] .on { display: block; }
 .snd[aria-pressed="true"] .off { display: none; }
 body:not(.in-menu) .snd { display: none; }
+.lang-top { position: absolute; z-index: 2; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 48px; height: 48px; padding: 0; border: 2px solid rgba(255,255,255,.55); border-radius: 50%; overflow: hidden; background: #333; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lang-top svg, .lang-row svg { display: block; width: 100%; height: 100%; }
+.lpop { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.lpop[hidden] { display: none; }
+.lp-back { position: absolute; inset: 0; background: rgba(0,0,0,.5); }
+.lp-box { position: relative; width: 100%; max-width: 430px; border-radius: 26px; background: var(--surface); color: var(--text); box-shadow: 0 20px 50px rgba(0,0,0,.35); overflow: hidden; }
+.lp-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 16px 24px; border-bottom: 1px solid var(--line); }
+.lp-head strong { font: 400 1.5rem/1.2 var(--f-head); }
+.lp-x { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+.lp-x svg { width: 26px; height: 26px; }
+.lp-list { display: grid; gap: 6px; padding: 14px; }
+.lang-row { display: flex; align-items: center; gap: 18px; width: 100%; padding: 12px 14px; border: 0; border-radius: 14px; background: transparent; color: var(--text); font: 400 1.2rem/1.2 var(--f-body); text-align: left; cursor: pointer; }
+.lang-row[aria-checked="true"] { background: var(--raised); }
+.lang-row .fl { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; }
 .cartbar, .csheet, .add, .mode:not(.mode-top) { display: none !important; }
 </style>
 <script src="thumbs.js"></script>
@@ -525,20 +546,32 @@ body:not(.in-menu) .snd { display: none; }
   var countOf = function (c) { return c.groups.reduce(function (n, g) { return n + size(g); }, 0); };
   var total = MENU.reduce(function (n, c) { return n + countOf(c); }, 0);
 
+  var T = HT.T;
   var hay = function (x) {
-    if (x.t) { return [x.t, x.who].concat(x.inc, x.main).join(' '); }
-    var lab = Array.isArray(x.p) && Array.isArray(x.p[0]) ? x.p.map(function (o) { return o[0]; }).join(' ') : '';
-    return x.n + ' ' + (x.c || '') + ' ' + lab;
+    var raw;
+    if (x.t) { raw = [x.t, x.who].concat(x.inc, x.main); }
+    else {
+      raw = [x.n, x.c || ''];
+      if (Array.isArray(x.p) && Array.isArray(x.p[0])) { x.p.forEach(function (o) { raw.push(o[0]); }); }
+    }
+    return raw.concat(raw.map(T)).join(' ');
   };
 
-  document.getElementById('stats').textContent = 'Dadlı təkliflərimizə nəzər salın';
-
-  var tabList = [{ id: ALL, label: 'Hamısı', n: total }].concat(MENU.map(function (c) {
-    return { id: c.id, label: c.tab || c.title, n: countOf(c) };
-  }));
-  tabsEl.innerHTML = tabList.map(function (t) {
-    return '<a class="tab" href="#' + t.id + '" data-id="' + t.id + '">' + esc(t.label) + '<span>' + t.n + '</span></a>';
-  }).join('');
+  function buildTabs() {
+    var tabList = [{ id: ALL, label: 'Hamısı', n: total }].concat(MENU.map(function (c) {
+      return { id: c.id, label: c.tab || c.title, n: countOf(c) };
+    }));
+    tabsEl.innerHTML = tabList.map(function (t) {
+      return '<a class="tab" href="#' + t.id + '" data-id="' + t.id + '">' + esc(T(t.label)) + '<span>' + t.n + '</span></a>';
+    }).join('');
+  }
+  function applyStatic() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t]'), function (el) { el.textContent = T(el.getAttribute('data-t')); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t-aria]'), function (el) { el.setAttribute('aria-label', T(el.getAttribute('data-t-aria'))); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-t-ph]'), function (el) { el.setAttribute('placeholder', T(el.getAttribute('data-t-ph'))); });
+    document.getElementById('stats').textContent = T('Dadlı təkliflərimizə nəzər salın');
+  }
+  buildTabs();
 
   function currentId() {
     var h = location.hash.slice(1);
@@ -555,11 +588,11 @@ body:not(.in-menu) .snd { display: none; }
   var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   function addBtn() { return ''; }
   function itemHtml(it, d, sid) {
-    var name = esc(it.n) + (it.c ? '<em class="chip">' + esc(it.c) + '</em>' : '');
+    var name = esc(T(it.n)) + (it.c ? '<em class="chip">' + esc(T(it.c)) + '</em>' : '');
     var pic = thumbOf(sid, it.n);
     if (Array.isArray(it.p) && Array.isArray(it.p[0])) {
       return '<li class="it multi">' + pic + '<span class="bd"><span class="nm">' + name + '</span><span class="opts">' +
-        it.p.map(function (o) { return '<span class="opt"><span>' + esc(o[0]) + '</span><b>' + fmt(o[1], d) + CUR + '</b>' + addBtn(it.n, o[0], o[1]) + '</span>'; }).join('') + '</span></span></li>';
+        it.p.map(function (o) { return '<span class="opt"><span>' + esc(T(o[0])) + '</span><b>' + fmt(o[1], d) + CUR + '</b>' + addBtn(it.n, o[0], o[1]) + '</span>'; }).join('') + '</span></span></li>';
     }
     var vals = Array.isArray(it.p) ? it.p : [it.p];
     return '<li class="it">' + pic + '<span class="bd"><span class="nm">' + name + '</span>' +
@@ -568,19 +601,19 @@ body:not(.in-menu) .snd { display: none; }
   }
 
   function setHtml(s) {
-    var list = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
-    return '<article class="set"><div class="set-top">' + thumbOf('seher', '*') + '<div><strong>' + esc(s.t) + '</strong><span>' + esc(s.who) + '</span></div>' +
+    var list = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + esc(T(x)) + '</li>'; }).join('') + '</ul>'; };
+    return '<article class="set"><div class="set-top">' + thumbOf('seher', '*') + '<div><strong>' + esc(T(s.t)) + '</strong><span>' + esc(T(s.who)) + '</span></div>' +
       '<div class="setprice">' + fmt(s.p, true) + CUR + '</div></div><div class="set-body">' +
-      '<div><h4>Süfrəyə daxildir</h4>' + list(s.inc) + '</div>' +
-      '<div><h4>Əsas yemək seçimi</h4>' + list(s.main) + '</div>' +
-      '<p>' + esc(s.note) + '</p></div></article>';
+      '<div><h4>' + esc(T('Süfrəyə daxildir')) + '</h4>' + list(s.inc) + '</div>' +
+      '<div><h4>' + esc(T('Əsas yemək seçimi')) + '</h4>' + list(s.main) + '</div>' +
+      '<p>' + esc(T(s.note)) + '</p></div></article>';
   }
 
   function sectionHtml(c, groups, n) {
     return '<section class="cat" id="s-' + c.id + '" aria-labelledby="h-' + c.id + '">' +
-      '<header class="cat-head"><div><p class="cat-count">' + n + ' çeşid</p><h2 id="h-' + c.id + '">' + esc(c.title) + '</h2></div></header>' +
+      '<header class="cat-head"><div><p class="cat-count">' + n + ' ' + esc(T('çeşid')) + '</p><h2 id="h-' + c.id + '">' + esc(T(c.title)) + '</h2></div></header>' +
       groups.map(function (g) {
-        return '<div class="group">' + (g.name ? '<h3>' + esc(g.name) + '</h3>' : '') +
+        return '<div class="group">' + (g.name ? '<h3>' + esc(T(g.name)) + '</h3>' : '') +
           (g.sets && g.sets.length ? '<div class="sets">' + g.sets.map(setHtml).join('') + '</div>' : '') +
           (g.items && g.items.length ? '<ul class="items">' + g.items.map(function (it) { return itemHtml(it, g.d === 2, c.id); }).join('') + '</ul>' : '') +
           '</div>';
@@ -608,7 +641,7 @@ body:not(.in-menu) .snd { display: none; }
       var n = groups.reduce(function (s, g) { return s + size(g); }, 0);
       if (n) { out += sectionHtml(c, groups, n); }
     });
-    mainEl.innerHTML = out || '<div class="empty"><strong>Heç nə tapılmadı</strong>«' + esc(q.value.trim()) + '» üçün nəticə yoxdur.<br><button type="button" id="reset">Axtarışı təmizlə</button></div>';
+    mainEl.innerHTML = out || '<div class="empty"><strong>' + esc(T('Heç nə tapılmadı')) + '</strong>' + esc(T('«{q}» üçün nəticə yoxdur.').replace('{q}', q.value.trim())) + '<br><button type="button" id="reset">' + esc(T('Axtarışı təmizlə')) + '</button></div>';
     var active = tabsEl.querySelector('.tab[aria-current]');
     if (active && active.scrollIntoView) { active.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
   }
@@ -729,8 +762,9 @@ body:not(.in-menu) .snd { display: none; }
     var au = new Audio('audio/musiqi.mp3'); au.loop = true; au.preload = 'auto'; try { au.load(); } catch (e) {}
     function set(on) {
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.setAttribute('aria-label', on ? 'Musiqini söndür' : 'Musiqini aç');
+      btn.setAttribute('aria-label', T(on ? 'Musiqini söndür' : 'Musiqini aç'));
     }
+    HT.on(function () { set(!au.paused); });
     btn.addEventListener('click', function () {
       if (au.paused) {
         var p = au.play();
@@ -741,6 +775,45 @@ body:not(.in-menu) .snd { display: none; }
       }
     });
   })();
+
+  // Language: the round flag button at the top right of the home page opens a picker; the choice is remembered.
+  (function language() {
+    var FL = {
+      az: '<svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="48" height="16" fill="#3F9FD7"/><rect y="16" width="48" height="16" fill="#E4352F"/><rect y="32" width="48" height="16" fill="#509E2F"/><circle cx="22" cy="24" r="6.5" fill="#fff"/><circle cx="24" cy="24" r="5.4" fill="#E4352F"/><g fill="#fff"><rect x="26.2" y="21.7" width="4.6" height="4.6"/><rect x="26.2" y="21.7" width="4.6" height="4.6" transform="rotate(45 28.5 24)"/></g></svg>',
+      ru: '<svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="48" height="16" fill="#fff"/><rect y="16" width="48" height="16" fill="#0039A6"/><rect y="32" width="48" height="16" fill="#D52B1E"/></svg>',
+      en: '<svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="48" height="48" fill="#12286E"/><path d="M0 0L48 48M48 0L0 48" stroke="#fff" stroke-width="8"/><path d="M0 0L48 48M48 0L0 48" stroke="#C8102E" stroke-width="3"/><path d="M24 0V48M0 24H48" stroke="#fff" stroke-width="13"/><path d="M24 0V48M0 24H48" stroke="#C8102E" stroke-width="7"/></svg>'
+    };
+    var NAMES = [['az', 'Azərbaycanca'], ['ru', 'Русский'], ['en', 'English']];
+    var btn = document.getElementById('langBtn');
+    var pop = document.createElement('div');
+    pop.className = 'lpop'; pop.hidden = true;
+    pop.innerHTML = '<div class="lp-back" data-close></div><div class="lp-box" role="dialog" aria-modal="true" aria-labelledby="lpT"><div class="lp-head"><strong id="lpT"></strong><button type="button" class="lp-x" data-close aria-label="Bağla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="lp-list" role="radiogroup"></div></div>';
+    document.body.appendChild(pop);
+    function paint() {
+      var l = HT.get();
+      btn.innerHTML = FL[l];
+      pop.querySelector('#lpT').textContent = T('Dilinizi Seçin');
+      pop.querySelector('.lp-x').setAttribute('aria-label', T('Bağla'));
+      pop.querySelector('.lp-list').innerHTML = NAMES.map(function (n) {
+        return '<button type="button" class="lang-row" role="radio" data-l="' + n[0] + '" aria-checked="' + (n[0] === l) + '"><span class="fl">' + FL[n[0]] + '</span><span>' + n[1] + '</span></button>';
+      }).join('');
+    }
+    function open() { paint(); pop.hidden = false; var c = pop.querySelector('.lang-row[aria-checked="true"]'); if (c) { c.focus(); } }
+    function close() { pop.hidden = true; btn.focus(); }
+    btn.addEventListener('click', open);
+    pop.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t.closest && t.closest('[data-close]')) { close(); return; }
+      var r = t.closest && t.closest('.lang-row');
+      if (r) { HT.set(r.getAttribute('data-l')); pop.hidden = true; btn.focus(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { close(); } });
+    HT.on(paint);
+    paint();
+  })();
+
+  HT.on(function () { applyStatic(); buildTabs(); render(); setBarHeight(); });
+  applyStatic();
 
   setView();
   render();
