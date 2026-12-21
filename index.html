@@ -166,7 +166,7 @@ body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.
 (function () {
   'use strict';
   // Fill these in to show the tagline, contact and opening-hours cards on the home page. Empty values are left out.
-  var INFO = { tagline: 'Hər gün canlı musiqi və ləziz təamlar...', phone: '0515514251', whatsapp: '0515514251', address: 'Qax rayonu', hours: '', facebook: '', instagram: 'https://www.instagram.com/hiltown_qax?fqnt=YjlrNDFsaDUwOWtu', tiktok: 'https://www.tiktok.com/@hilltown0?_r=1&_t=ZS-9CM6YodPCvi', map: '' };
+  var INFO = { tagline: 'Hər gün canlı musiqi və ləziz təamlar...', phone: '0515514251', whatsapp: '0515514251', address: 'Qax rayonu', hours: '', facebook: '', instagram: 'https://www.instagram.com/hiltown_qax?fqnt=YjlrNDFsaDUwOWtu', tiktok: 'https://www.tiktok.com/@hilltown0?_r=1&_t=ZS-9CM6YodPCvi', map: 'https://maps.google.com/?q=41.409512,46.902382' };
   var ICONS = {
     Instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>',
     TikTok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.6"/></svg>'
@@ -178,7 +178,17 @@ body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.
     if (INFO.tagline) { var t = document.getElementById('tag'); t.textContent = T(INFO.tagline); t.hidden = false; }
     var rows = [['Telefon', INFO.phone], ['WhatsApp', INFO.whatsapp], ['Ünvan', T(INFO.address)]].filter(function (r) { return r[1]; });
     var socials = [['Instagram', INFO.instagram], ['TikTok', INFO.tiktok]];
-    document.getElementById('crows').innerHTML = rows.map(function (r) { return row(T(r[0]) + ':', r[1]); }).join('');
+    var RI = {
+      'Telefon': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+      'WhatsApp': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>',
+      'Ünvan': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+    };
+    document.getElementById('crows').innerHTML = rows.map(function (r) {
+      return '<div class="irow"><span class="il">' + (RI[r[0]] || '') + '<span>' + esc(T(r[0])) + ':</span></span><span>' + esc(r[1]) + '</span></div>';
+    }).join('');
+    if (INFO.map) {
+      document.getElementById('crows').insertAdjacentHTML('beforeend', '<a class="mapbtn" href="' + esc(INFO.map) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>' + esc(T('Google Maps ilə aç')) + '</span></a>');
+    }
     document.getElementById('socials').innerHTML = socials.map(function (s) {
       return /^https:\/\//.test(s[1])
         ? '<a class="soc" href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[0] + '">' + ICONS[s[0]] + '</a>'
@@ -443,6 +453,26 @@ body:not(.in-menu) .snd { display: none; }
 .lang-row { display: flex; align-items: center; gap: 18px; width: 100%; padding: 12px 14px; border: 0; border-radius: 14px; background: transparent; color: var(--text); font: 400 1.2rem/1.2 var(--f-body); text-align: left; cursor: pointer; }
 .lang-row[aria-checked="true"] { background: var(--raised); }
 .lang-row .fl { flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden; }
+.mapbtn { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; padding: 14px 18px; border-radius: 16px; background: #000; color: #fff; font: 800 1rem/1.2 var(--f-head); text-decoration: none; }
+.mapbtn svg { flex: none; width: 22px; height: 22px; }
+:root[data-mode="night"] .mapbtn { background: #fff; color: #000; }
+.irow .il { display: flex; align-items: center; gap: 12px; }
+.irow .il svg { flex: none; width: 22px; height: 22px; color: var(--text); }
+.irow .il span { color: var(--text); }
+.lpop { display: block; padding: 0; }
+.lpop[hidden] { display: none; }
+.lp-back { background: transparent; }
+.lp-box { overflow: visible; outline: none; position: absolute; top: 70px; right: 12px; width: min(310px, calc(100vw - 24px)); max-width: none; border-radius: 22px; box-shadow: 0 14px 38px rgba(0,0,0,.3); transform-origin: top right; animation: lpIn .16s ease-out; }
+.lp-box::before { content: ""; position: absolute; top: -8px; right: calc(var(--ax, 43px) - 9px); width: 18px; height: 18px; background: var(--surface); transform: rotate(45deg); border-radius: 4px 0 0 0; }
+.lp-head { padding: 14px 10px 12px 20px; }
+.lp-head strong { font-size: 1.1rem; }
+.lp-list { padding: 8px; gap: 4px; }
+.lang-row:focus { outline: none; }
+.lang-row:focus-visible { outline: 2px solid var(--text); }
+.lang-row { gap: 14px; padding: 8px 10px; font-size: 1.05rem; }
+.lang-row .fl { width: 38px; height: 38px; }
+@keyframes lpIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .lp-box { animation: none; } }
 .cartbar, .csheet, .add, .mode:not(.mode-top) { display: none !important; }
 </style>
 <script src="thumbs.js"></script>
@@ -798,7 +828,15 @@ body:not(.in-menu) .snd { display: none; }
         return '<button type="button" class="lang-row" role="radio" data-l="' + n[0] + '" aria-checked="' + (n[0] === l) + '"><span class="fl">' + FL[n[0]] + '</span><span>' + n[1] + '</span></button>';
       }).join('');
     }
-    function open() { paint(); pop.hidden = false; var c = pop.querySelector('.lang-row[aria-checked="true"]'); if (c) { c.focus(); } }
+    function place() {
+      var r = btn.getBoundingClientRect(), box = pop.querySelector('.lp-box');
+      box.style.top = Math.round(r.bottom + 10) + 'px';
+      box.style.right = Math.max(8, Math.round(document.documentElement.clientWidth - r.right - 0)) + 'px';
+      box.style.setProperty('--cx', '0');
+      var arrow = Math.round(r.left + r.width / 2);
+      box.style.setProperty('--ax', (box.getBoundingClientRect().right - arrow) + 'px');
+    }
+    function open() { paint(); pop.hidden = false; place(); var bx = pop.querySelector('.lp-box'); bx.setAttribute('tabindex', '-1'); bx.focus(); }
     function close() { pop.hidden = true; btn.focus(); }
     btn.addEventListener('click', open);
     pop.addEventListener('click', function (e) {
@@ -808,6 +846,8 @@ body:not(.in-menu) .snd { display: none; }
       if (r) { HT.set(r.getAttribute('data-l')); pop.hidden = true; btn.focus(); }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { close(); } });
+    window.addEventListener('resize', function () { if (!pop.hidden) { place(); } });
+    window.addEventListener('scroll', function () { if (!pop.hidden) { pop.hidden = true; } }, { passive: true });
     HT.on(paint);
     paint();
   })();
