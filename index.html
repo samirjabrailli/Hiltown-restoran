@@ -132,12 +132,22 @@ body.in-menu .home, body.in-menu .mode-top { display: none; }
 body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.mode-top) { display: none; }
 </style>
 <section class="home" id="home" aria-label="Ana səhifə" data-t-aria="Ana səhifə">
-  <div class="home-top">
-    <button class="mode mode-top" type="button" aria-label="Gecə rejimi" title="Gecə rejimi">
+  <header class="topnav">
+    <a class="nav-brand" href="#" aria-label="Hiltown">
+      <span class="nav-logo" aria-hidden="true"><span class="logo mini"><svg class="peaks" viewBox="0 0 100 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 31 L33 5 L52 22 L66 12 L97 31"/></svg>
+      <b>HILTOWN</b><small data-t="Restoran">Restoran</small><svg class="hat" viewBox="0 0 220 170" aria-hidden="true"><defs><linearGradient id="mhr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b2d"/><stop offset="1" stop-color="#b3150d"/></linearGradient><linearGradient id="mhw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient></defs><path d="M22 118 C30 60 80 14 140 10 C176 8 196 40 198 86 C200 100 196 112 190 124 C150 104 80 100 22 118 Z" fill="url(#mhr)"/><path d="M60 40 C90 22 130 14 150 16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path d="M8 126 C12 106 28 100 50 104 C100 112 160 114 196 128 C204 140 192 156 174 154 C120 146 64 144 24 148 C10 148 4 138 8 126 Z" fill="url(#mhw)" stroke="#cfcfcf" stroke-width="2"/><circle cx="196" cy="108" r="19" fill="url(#mhw)" stroke="#cfcfcf" stroke-width="2"/></svg></span></span>
+      <span class="nav-name" data-t="Hiltown Restoran">Hiltown Restoran</span>
+    </a>
+    <div class="nav-soc" id="navSoc"></div>
+    <div class="nav-act">
+      <button class="mode mode-top" type="button" aria-label="Gecə rejimi" title="Gecə rejimi">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
-    <button class="lang-top" id="langBtn" type="button" aria-haspopup="dialog" aria-label="Dil" data-t-aria="Dil"></button>
+      </button>
+      <button class="lang-top" id="langBtn" type="button" aria-haspopup="dialog" aria-label="Dil" data-t-aria="Dil"></button>
+    </div>
+  </header>
+  <div class="home-top">
     <div class="logo" aria-hidden="true">
       <svg class="peaks" viewBox="0 0 100 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 31 L33 5 L52 22 L66 12 L97 31"/></svg>
       <b>HILTOWN</b><small data-t="Restoran">Restoran</small><svg class="hat" viewBox="0 0 220 170" aria-hidden="true"><defs><linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b2d"/><stop offset="1" stop-color="#b3150d"/></linearGradient><linearGradient id="hw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient></defs><path d="M22 118 C30 60 80 14 140 10 C176 8 196 40 198 86 C200 100 196 112 190 124 C150 104 80 100 22 118 Z" fill="url(#hr)"/><path d="M60 40 C90 22 130 14 150 16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path d="M8 126 C12 106 28 100 50 104 C100 112 160 114 196 128 C204 140 192 156 174 154 C120 146 64 144 24 148 C10 148 4 138 8 126 Z" fill="url(#hw)" stroke="#cfcfcf" stroke-width="2"/><circle cx="196" cy="108" r="19" fill="url(#hw)" stroke="#cfcfcf" stroke-width="2"/></svg>
@@ -148,12 +158,11 @@ body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.
     <p class="home-tag" id="tag" hidden></p>
     <a class="menu-card" href="#hamisi">
       <span class="mc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg></span>
-      <span class="mc-txt"><strong data-t="Menyuya baxın">Menyuya baxın</strong><span id="stats"></span></span>
+      <span class="mc-txt"><strong data-t="Menuya baxın">Menuya baxın</strong><span id="stats"></span></span>
       <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
     </a>
     <section class="info" id="contact" hidden>
       <h2 data-t="Bizimlə əlaqə saxlayın">Bizimlə əlaqə saxlayın</h2>
-      <div class="socials" id="socials"></div>
       <div id="crows"></div>
     </section>
     <section class="info" id="hours" hidden>
@@ -168,8 +177,9 @@ body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.
   // Fill these in to show the tagline, contact and opening-hours cards on the home page. Empty values are left out.
   var INFO = { tagline: 'Hər gün canlı musiqi və ləziz təamlar...', phone: '0515514251', whatsapp: '0515514251', address: 'Qax rayonu', hours: '', facebook: '', instagram: 'https://www.instagram.com/hiltown_qax?fqnt=YjlrNDFsaDUwOWtu', tiktok: 'https://www.tiktok.com/@hilltown0?_r=1&_t=ZS-9CM6YodPCvi', map: 'https://maps.google.com/?q=41.409512,46.902382' };
   var ICONS = {
-    Instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>',
-    TikTok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.6"/></svg>'
+    Instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="url(#igg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#D62976" stroke="none"/></svg>',
+    TikTok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-.9 -.7)" stroke="#25F4EE"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.6"/></g><g transform="translate(.9 .7)" stroke="#FE2C55"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.6"/></g><g stroke="currentColor"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.3 2.6 2 4.4 5 4.6"/></g></svg>',
+    WhatsApp: '<svg viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a3.5 3.5 0 0 1-1.8-1.8l.8-1-1-2z"/></svg>'
   };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var row = function (k, v) { return '<div class="irow"><span>' + esc(k) + '</span><span>' + esc(v) + '</span></div>'; };
@@ -189,11 +199,13 @@ body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.
     if (INFO.map) {
       document.getElementById('crows').insertAdjacentHTML('beforeend', '<a class="mapbtn" href="' + esc(INFO.map) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>' + esc(T('Google Maps ilə aç')) + '</span></a>');
     }
-    document.getElementById('socials').innerHTML = socials.map(function (s) {
+    var socHtml = function (list) { return list.map(function (s) {
       return /^https:\/\//.test(s[1])
         ? '<a class="soc" href="' + esc(s[1]) + '" target="_blank" rel="noopener" aria-label="' + s[0] + '">' + ICONS[s[0]] + '</a>'
         : '<span class="soc" role="img" aria-label="' + s[0] + '">' + ICONS[s[0]] + '</span>';
-    }).join('');
+    }).join(''); };
+    var wa = INFO.whatsapp ? 'https://wa.me/994' + INFO.whatsapp.replace(/\D/g, '').replace(/^0/, '') : '';
+    document.getElementById('navSoc').innerHTML = socHtml(socials.concat([['WhatsApp', wa]]));
     document.getElementById('contact').hidden = false;
     if (INFO.hours) {
       document.getElementById('hrows').innerHTML = row(T('Açıq saatlar'), INFO.hours);
@@ -292,6 +304,14 @@ main { padding-block: 0 clamp(44px, 8vw, 84px); scroll-margin-top: calc(var(--ba
     <div class="rule" style="margin-top:0"></div>
     <p class="nus" data-t="Nuş olsun!">Nuş olsun!</p>
     <small data-t="Hiltown restoran">Hiltown restoran</small>
+    <div class="f-line"></div>
+    <a class="nav-brand f-brand" href="#" aria-label="Hiltown">
+      <span class="nav-logo" aria-hidden="true"><span class="logo mini"><svg class="peaks" viewBox="0 0 100 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 31 L33 5 L52 22 L66 12 L97 31"/></svg>
+      <b>HILTOWN</b><small data-t="Restoran">Restoran</small><svg class="hat" viewBox="0 0 220 170" aria-hidden="true"><defs><linearGradient id="fhr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef3b2d"/><stop offset="1" stop-color="#b3150d"/></linearGradient><linearGradient id="fhw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d9d9"/></linearGradient></defs><path d="M22 118 C30 60 80 14 140 10 C176 8 196 40 198 86 C200 100 196 112 190 124 C150 104 80 100 22 118 Z" fill="url(#fhr)"/><path d="M60 40 C90 22 130 14 150 16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path d="M8 126 C12 106 28 100 50 104 C100 112 160 114 196 128 C204 140 192 156 174 154 C120 146 64 144 24 148 C10 148 4 138 8 126 Z" fill="url(#fhw)" stroke="#cfcfcf" stroke-width="2"/><circle cx="196" cy="108" r="19" fill="url(#fhw)" stroke="#cfcfcf" stroke-width="2"/></svg></span></span>
+      <span class="nav-name" data-t="Hiltown Restoran">Hiltown Restoran</span>
+    </a>
+    <p class="f-rights"><span class="f-yr">© 2026</span><span class="f-sep" aria-hidden="true"></span><span data-t="Bütün hüquqlar qorunur">Bütün hüquqlar qorunur</span></p>
+    <p class="f-by">© by Samir Cəbrayıllı</p>
   </div>
 </footer>
 
@@ -473,6 +493,83 @@ body:not(.in-menu) .snd { display: none; }
 .lang-row .fl { width: 38px; height: 38px; }
 @keyframes lpIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lp-box { animation: none; } }
+.topnav { position: sticky; top: 0; z-index: 40; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 6px; min-height: 62px; padding: calc(8px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px)); background: var(--surface); box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+.nav-brand { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--text); text-decoration: none; }
+.nav-logo { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #000; color: #fff; }
+:root[data-mode="night"] .nav-logo { background: #fff; color: #000; }
+.nav-logo svg { width: 24px; }
+.nav-name { font: 800 .78rem/1.15 var(--f-head); overflow-wrap: normal; word-break: normal; width: min-content; min-width: 4.2em; }
+.nav-soc { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.nav-soc .soc { flex: none; width: 34px; height: 34px; }
+.nav-soc .soc svg { width: 18px; height: 18px; }
+.nav-act { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.topnav .mode-top, .topnav .lang-top { position: static; flex: none; width: 38px; height: 38px; margin: 0; background: var(--raised); color: var(--text); border: 0; box-shadow: none; }
+.topnav .lang-top { border: 2px solid var(--line); background: #333; }
+.topnav .mode-top svg { width: 20px; height: 20px; }
+.home-top { height: 180px; }
+.nav-logo { position: relative; overflow: visible; }
+.nav-logo .nhat { position: absolute; left: 14px; top: -13px; width: 32px; height: auto; rotate: 14deg; pointer-events: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+.topnav .nav-logo { width: 52px; height: 52px; background: #fff; color: inherit; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,.18); overflow: visible; }
+:root[data-mode="night"] .topnav .nav-logo { background: #fff; }
+.nav-logo .logo.mini { position: absolute; left: 0; top: 0; bottom: auto; translate: none; width: 150px; height: 150px; transform: scale(.3467); transform-origin: 0 0; box-shadow: none; pointer-events: none; }
+.nav-logo .logo.mini .hat { top: -42px; width: 120px; }
+.topnav { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+.topnav { padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: 12px; border-radius: 0 0 24px 24px; box-shadow: 0 8px 24px rgba(0,0,0,.18); gap: 8px; }
+@media (min-width: 370px) {
+  .topnav { gap: 6px; }
+  .topnav .nav-logo { width: 54px; height: 54px; }
+  .nav-logo .logo.mini { transform: scale(.36); }
+  .nav-name { font-size: .76rem; }
+  .nav-soc { gap: 5px; }
+  .nav-soc .soc { width: 34px; height: 34px; }
+  .nav-act { gap: 6px; }
+  .topnav .mode-top, .topnav .lang-top { width: 38px; height: 38px; }
+}
+@media (min-width: 430px) {
+  .topnav { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); gap: 10px; }
+  .topnav .nav-logo { width: 58px; height: 58px; }
+  .nav-logo .logo.mini { transform: scale(.3867); }
+  .nav-name { font-size: .82rem; }
+  .nav-soc { gap: 8px; }
+  .nav-soc .soc { width: 38px; height: 38px; }
+  .nav-soc .soc svg { width: 20px; height: 20px; }
+  .nav-act { gap: 8px; }
+  .topnav .mode-top, .topnav .lang-top { width: 42px; height: 42px; }
+}
+@media (min-width: 700px) {
+  .topnav { padding-left: 32px; padding-right: 32px; }
+  .topnav .nav-logo { width: 66px; height: 66px; }
+  .nav-logo .logo.mini { transform: scale(.44); }
+  .nav-name { font-size: 1rem; }
+  .nav-soc .soc { width: 44px; height: 44px; }
+  .topnav .mode-top, .topnav .lang-top { width: 46px; height: 46px; }
+}
+.topnav .nav-soc { gap: 8px; }
+@media (min-width: 370px) { .topnav .nav-soc { gap: 9px; } }
+@media (min-width: 430px) { .topnav .nav-soc { gap: 12px; } }
+@media (min-width: 700px) { .topnav .nav-soc { gap: 14px; } }
+.nav-soc .soc svg { width: 21px; height: 21px; }
+.nav-soc .soc[aria-label="TikTok"] { color: #000; }
+:root[data-mode="night"] .nav-soc .soc[aria-label="TikTok"] { color: #fff; }
+.soc[aria-label="TikTok"] { color: #000; }
+:root[data-mode="night"] .soc[aria-label="TikTok"] { color: #fff; }
+.nav-soc .soc { width: 38px; height: 38px; }
+@media (min-width: 370px) { .topnav .nav-soc .soc { width: 40px; height: 40px; } .topnav .nav-soc .soc svg { width: 23px; height: 23px; } .topnav .nav-soc { gap: 7px; } }
+@media (min-width: 430px) { .topnav .nav-soc .soc { width: 46px; height: 46px; } .topnav .nav-soc .soc svg { width: 26px; height: 26px; } .topnav .nav-soc { gap: 12px; } }
+@media (min-width: 700px) { .topnav .nav-soc .soc { width: 52px; height: 52px; } .topnav .nav-soc .soc svg { width: 29px; height: 29px; } }
+@media (max-width: 369px) { .topnav .nav-soc .soc { width: 35px; height: 35px; } .topnav .nav-soc .soc svg { width: 21px; height: 21px; } .topnav .nav-soc { gap: 6px; } }
+.f-line { height: 1px; background: currentColor; opacity: .25; margin: 22px 0 18px; }
+.foot .f-brand { justify-content: flex-start; text-align: left; gap: 12px; }
+.foot .nav-logo { width: 58px; height: 58px; background: #fff; color: #000; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+.foot .nav-logo .logo.mini { transform: scale(.3867); }
+.foot .nav-name { width: auto; white-space: nowrap; font-size: .95rem; }
+.f-rights { margin: 14px 0 0; text-align: left; color: var(--muted); font: 500 .8rem var(--f-body); }
+.f-by { margin: 12px 0 0; text-align: left; color: var(--muted); font: 600 .78rem var(--f-body); }
+@media (min-width: 370px) { .topnav .nav-soc { gap: 5px; } }
+@media (min-width: 430px) { .topnav .nav-soc { gap: 5px; } }
+@media (max-width: 369px) { .topnav .nav-soc { gap: 5px; } }
+.f-rights { display: flex; align-items: center; gap: 10px; }
+.f-sep { width: 1px; height: 14px; background: currentColor; opacity: .45; flex: none; }
 .cartbar, .csheet, .add, .mode:not(.mode-top) { display: none !important; }
 </style>
 <script src="thumbs.js"></script>
@@ -698,7 +795,7 @@ body:not(.in-menu) .snd { display: none; }
     if (reduce) { return; }
     var cv = document.createElement('canvas');
     cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:25;pointer-events:none';
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none';
     document.body.appendChild(cv);
     var cx = cv.getContext('2d'), W = 0, H = 0, r = 1, fl = [], run = true;
     function sz() { r = window.devicePixelRatio || 1; W = cv.width = Math.round(innerWidth * r); H = cv.height = Math.round(innerHeight * r); }
@@ -706,7 +803,7 @@ body:not(.in-menu) .snd { display: none; }
     // One arm of the flake, drawn upward from the centre: a stem, a fork at the tip and two side branches.
     function flake(x, y, s, rot, alpha) {
       cx.save(); cx.translate(x, y); cx.rotate(rot); cx.globalAlpha = alpha;
-      cx.strokeStyle = '#b4b4b4'; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.lineWidth = s * 0.13;
+      cx.strokeStyle = document.body.classList.contains('in-menu') ? '#9a9ea6' : '#b4b4b4'; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.lineWidth = s * 0.13;
       for (var i = 0; i < 6; i++) {
         cx.save(); cx.rotate(i * Math.PI / 3);
         cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(0, -s);
@@ -726,7 +823,7 @@ body:not(.in-menu) .snd { display: none; }
         fl.forEach(function (f) {
           f.y += f.v; f.a += f.w; f.x += Math.sin(f.a) * 1.1 * r; f.rot += f.dr;
           if (f.y > H + f.s * 1.2) { f.y = -f.s * 1.2; f.x = Math.random() * W; }
-          flake(f.x, f.y, f.s, f.rot, f.al);
+          flake(f.x, f.y, f.s, f.rot, document.body.classList.contains('in-menu') ? Math.min(1, f.al + .25) : f.al);
         });
       }
       requestAnimationFrame(tick);
