@@ -131,6 +131,26 @@ body { transition: background-color .3s, color .3s; }
 body.in-menu .home { display: none; }
 body:not(.in-menu) .bar, body:not(.in-menu) main, body:not(.in-menu) .mode:not(.mode-top) { display: none; }
 </style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ice" x="-15%" y="-15%" width="130%" height="140%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b1"/>
+      <feSpecularLighting in="b1" surfaceScale="5" specularConstant="1.25" specularExponent="26" lighting-color="#ffffff" result="spec"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting>
+      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b2"/>
+      <feComposite in="SourceAlpha" in2="b2" operator="arithmetic" k1="0" k2="1" k3="-1" k4="0" result="edge"/>
+      <feFlood flood-color="#0b5fae" flood-opacity=".75" result="dk"/>
+      <feComposite in="dk" in2="edge" operator="in" result="edgeDark"/>
+      <feOffset in="SourceAlpha" dy="2.2" result="off"/>
+      <feComposite in="SourceAlpha" in2="off" operator="out" result="top"/>
+      <feGaussianBlur in="top" stdDeviation=".5" result="topSoft"/>
+      <feFlood flood-color="#ffffff" result="wh"/>
+      <feComposite in="wh" in2="topSoft" operator="in" result="snow"/>
+      <feMerge result="m"><feMergeNode in="SourceGraphic"/><feMergeNode in="edgeDark"/><feMergeNode in="specIn"/><feMergeNode in="snow"/></feMerge>
+      <feDropShadow in="m" dx="0" dy="1.6" stdDeviation="1.4" flood-color="#0a4f8f" flood-opacity=".55"/>
+    </filter>
+  </defs>
+</svg>
   <header class="topnav">
     <div class="nav-left">
     <a class="nav-brand" href="#" aria-label="Hiltown">
@@ -616,6 +636,66 @@ body.in-menu .topnav .nav-search input { height: 40px; }
   body .topnav .nav-soc .soc { width: 34px; height: 34px; }
   body .topnav .nav-soc .soc svg { width: 20px; height: 20px; }
 }
+@media (max-width: 380px) {
+  body .topnav .nav-name { font-size: .82rem; }
+  body .topnav .nav-brand { gap: 7px; }
+  body .topnav .nav-logo { width: 46px; height: 46px; }
+  body .topnav .nav-logo .logo.mini { transform: scale(.307); }
+  body .topnav .nav-act { gap: 4px; }
+  body .topnav .mode-top, body .topnav .lang-top, body .topnav .search-ico { width: 34px; height: 34px; }
+}
+/* sets carousel */
+.car-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 10px; -webkit-overflow-scrolling: touch; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track .set { flex: 0 0 min(88%, 430px); scroll-snap-align: start; }
+.car-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 6px; }
+.car-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
+.car-btn svg { width: 18px; height: 18px; }
+.car-dots { display: flex; gap: 8px; align-items: center; }
+.car-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--line); cursor: pointer; transition: width .2s; }
+.car-dot[aria-current] { width: 22px; background: var(--text); }
+/* set cards: full names, price never over the text */
+.car-track .set { flex: 0 0 min(92%, 440px); }
+.set-top { flex-wrap: wrap; gap: 10px 12px; }
+.set-top > div:not(.setprice) { flex: 1 1 150px; min-width: 0; }
+.set-top strong { font-size: 1.1rem; overflow-wrap: normal; word-break: normal; }
+.set-top span { white-space: nowrap; }
+.set-top .th { flex: none; width: 56px; }
+.setprice { margin-left: auto; font-size: 1.35rem; }
+/* set cards */
+.scs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.sc { min-width: 0; overflow: hidden; border-radius: 22px; background: var(--surface); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+.sc-img { position: relative; }
+.sc-img .th { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0; }
+.sc-pill { position: absolute; right: 8px; bottom: 8px; padding: 7px 12px; border-radius: 999px; background: #000; color: #fff; font: 700 .78rem/1 var(--f-body); white-space: nowrap; }
+.sc-body { padding: 14px; }
+.sc-t { margin: 0; font: 800 1.05rem/1.2 var(--f-head); }
+.sc-d { margin: 6px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.sc-p { font: 800 1.2rem/1 var(--f-head); white-space: nowrap; }
+.sc-go { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: var(--text); color: var(--surface); cursor: pointer; }
+.sc-go svg { width: 18px; height: 18px; transition: transform .2s; }
+.sc.open .sc-go svg { transform: rotate(90deg); }
+.sc-more { display: none; margin-top: 14px; }
+.sc.open .sc-more { display: grid; gap: 14px; }
+.sc-more h5 { margin: 0 0 6px; font: 700 .7rem/1.2 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sc-more ul { margin: 0; padding-left: 18px; }
+.sc-more li { margin: 3px 0; font-size: .88rem; }
+.sc-more p { margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); color: var(--muted); font-size: .82rem; }
+/* set popup */
+.scs { position: relative; }
+.sc-pop { position: relative; grid-column: 1 / -1; justify-self: start; width: 84%; box-sizing: border-box; margin-top: 8px; padding: 18px 16px 16px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.sc-pop::before { content: ""; position: absolute; top: -8px; left: min(calc(var(--cx, 50%) - 8px), calc(100% - 34px)); width: 14px; height: 14px; background: var(--surface); border-left: 1px solid var(--line); border-top: 1px solid var(--line); transform: rotate(45deg); }
+.sc-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.sp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-right: 40px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.sp-head strong { flex: 1 1 100%; font: 800 1.1rem/1.2 var(--f-head); }
+.sp-head span { padding: 5px 12px; border-radius: 999px; background: #000; color: #fff; font: 700 .78rem/1 var(--f-body); white-space: nowrap; }
+.sp-head b { margin-left: auto; font: 800 1.25rem/1 var(--f-head); white-space: nowrap; }
+.sp-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.sc-pop h5 { margin: 0 0 6px; font: 700 .7rem/1.2 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sc-pop ul { margin: 0; padding-left: 16px; }
+.sc-pop li { margin: 4px 0; font-size: .86rem; line-height: 1.3; }
+.sc-pop > p { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); color: var(--muted); font-size: .82rem; }
 .cartbar, .csheet, .add, .mode:not(.mode-top) { display: none !important; }
 </style>
 <script src="thumbs.js"></script>
@@ -782,16 +862,112 @@ body.in-menu .topnav .nav-search input { height: 40px; }
       '<p>' + esc(T(s.note)) + '</p></div></article>';
   }
 
+  function carHtml(sets) {
+    return '<div class="car"><div class="car-track" tabindex="0">' + sets.map(setHtml).join('') + '</div>' +
+      '<div class="car-nav"><button class="car-btn" type="button" data-dir="-1" aria-label="' + esc(T('Əvvəlki set')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>' +
+      '<div class="car-dots">' + sets.map(function (x, i) { return '<button class="car-dot" type="button" data-i="' + i + '"' + (i === 0 ? ' aria-current="true"' : '') + ' aria-label="' + (i + 1) + '"></button>'; }).join('') + '</div>' +
+      '<button class="car-btn" type="button" data-dir="1" aria-label="' + esc(T('Növbəti set')) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>';
+  }
+
+  function setsSectionHtml() {
+    var seher = MENU.filter(function (c) { return c.id === 'seher'; })[0];
+    var sets = [];
+    seher.groups.forEach(function (g) { (g.sets || []).forEach(function (x) { sets.push(x); }); });
+    if (!sets.length) { return ''; }
+    return '<section class="cat" id="s-setler" aria-labelledby="h-setler">' +
+      '<header class="cat-head"><div><h2 id="h-setler">' + esc(T('Setlər')) + '</h2></div></header>' +
+      '<div class="group"><h3>' + esc(T('Səhər yeməyi setləri')) + '</h3>' + carHtml(sets) + '</div></section>';
+  }
+
+  function carHtml(sets) {
+    var chev = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    return '<div class="car"><div class="car-track" tabindex="0">' + sets.map(setHtml).join('') + '</div>' +
+      (sets.length > 1 ? '<div class="car-nav"><button class="car-btn" type="button" data-dir="-1" aria-label="' + esc(T('Əvvəlki set')) + '">' + chev('m15 18-6-6 6-6') + '</button>' +
+      '<div class="car-dots">' + sets.map(function (x, k) { return '<button class="car-dot" type="button" data-i="' + k + '"' + (k === 0 ? ' aria-current="true"' : '') + ' aria-label="' + (k + 1) + '"></button>'; }).join('') + '</div>' +
+      '<button class="car-btn" type="button" data-dir="1" aria-label="' + esc(T('Növbəti set')) + '">' + chev('m9 6 6 6-6 6') + '</button></div>' : '') + '</div>';
+  }
+
   function sectionHtml(c, groups, n) {
     return '<section class="cat" id="s-' + c.id + '" aria-labelledby="h-' + c.id + '">' +
       '<header class="cat-head"><div><p class="cat-count">' + n + ' ' + esc(T('çeşid')) + '</p><h2 id="h-' + c.id + '">' + esc(T(c.title)) + '</h2></div></header>' +
       groups.map(function (g) {
         return '<div class="group">' + (g.name ? '<h3>' + esc(T(g.name)) + '</h3>' : '') +
-          (g.sets && g.sets.length ? '<div class="sets">' + g.sets.map(setHtml).join('') + '</div>' : '') +
+          (g.sets && g.sets.length ? setCardsHtml(g.sets) : '') +
           (g.items && g.items.length ? '<ul class="items">' + g.items.map(function (it) { return itemHtml(it, g.d === 2, c.id); }).join('') + '</ul>' : '') +
           '</div>';
       }).join('') + '</section>';
   }
+
+  function setCardsHtml(sets) {
+    var list = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + esc(T(x)) + '</li>'; }).join('') + '</ul>'; };
+    var arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    SC_SETS = sets;
+    return '<div class="scs">' + sets.map(function (x, k) {
+      return '<article class="sc" data-k="' + k + '"><div class="sc-img">' + thumbOf('seher', '*') + '<span class="sc-pill">' + esc(T(x.who)) + '</span></div>' +
+        '<div class="sc-body"><h4 class="sc-t">' + esc(T(x.t)) + '</h4>' +
+        '<p class="sc-d">' + esc(x.inc.slice(0, 3).map(T).join(', ')) + '…</p>' +
+        '<div class="sc-row"><span class="sc-p">' + fmt(x.p, true) + CUR + '</span>' +
+        '<button class="sc-go" type="button" aria-expanded="false" aria-label="' + esc(T(x.t)) + '">' + arrow + '</button></div>' +
+        '</div></article>';
+    }).join('') + '</div>';
+  }
+  var SC_SETS = [];
+  function closePop() {
+    var p = mainEl.querySelector('.sc-pop');
+    if (p) { p.parentNode.removeChild(p); }
+    Array.prototype.forEach.call(mainEl.querySelectorAll('.sc.open'), function (c) {
+      c.classList.remove('open');
+      c.querySelector('.sc-go').setAttribute('aria-expanded', 'false');
+    });
+  }
+  function openPop(btn) {
+    var card = btn.closest('.sc'), box = card.parentNode, x = SC_SETS[Number(card.getAttribute('data-k'))];
+    closePop();
+    if (!x) { return; }
+    var list = function (a) { return '<ul>' + a.map(function (v) { return '<li>' + esc(T(v)) + '</li>'; }).join('') + '</ul>'; };
+    var pop = document.createElement('div');
+    pop.className = 'sc-pop';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', T(x.t));
+    pop.innerHTML = '<button class="sc-x" type="button" aria-label="' + esc(T('Bağla')) + '">&times;</button>' +
+      '<div class="sp-head"><strong>' + esc(T(x.t)) + '</strong><span>' + esc(T(x.who)) + '</span></div>' +
+      '<div class="sp-cols"><div><h5>' + esc(T('Süfrəyə daxildir')) + '</h5>' + list(x.inc) + '</div>' +
+      '<div><h5>' + esc(T('Əsas yemək seçimi')) + '</h5>' + list(x.main) + '</div></div>' +
+      '<p>' + esc(T(x.note)) + '</p>';
+    var rowEnd = (Number(card.getAttribute('data-k')) % 2 === 0 && card.nextElementSibling) ? card.nextElementSibling : card;
+    box.insertBefore(pop, rowEnd.nextSibling);
+    pop.style.setProperty('--cx', (card.offsetLeft + card.offsetWidth / 2) + 'px');
+    btn.setAttribute('aria-expanded', 'true');
+    card.classList.add('open');
+    if (pop.scrollIntoView) { pop.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
+  }
+  mainEl.addEventListener('click', function (e) {
+    var t = e.target;
+    var b = t.closest ? t.closest('.sc-go') : null;
+    if (b) { if (b.getAttribute('aria-expanded') === 'true') { closePop(); } else { openPop(b); } return; }
+    if (t.closest && t.closest('.sc-pop') && !t.closest('.sc-x')) { return; }
+    closePop();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePop(); } });
+  function carStep(track) {
+    var sl = track.querySelector('.set');
+    return sl ? sl.offsetWidth + 14 : track.clientWidth;
+  }
+  mainEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.car-btn, .car-dot') : null;
+    if (!b) { return; }
+    var car = b.closest('.car'), track = car.querySelector('.car-track');
+    var left = b.hasAttribute('data-dir') ? track.scrollLeft + carStep(track) * Number(b.getAttribute('data-dir')) : carStep(track) * Number(b.getAttribute('data-i'));
+    track.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  mainEl.addEventListener('scroll', function (e) {
+    var t = e.target;
+    if (!t.classList || !t.classList.contains('car-track')) { return; }
+    var i = Math.round(t.scrollLeft / carStep(t));
+    Array.prototype.forEach.call(t.parentNode.querySelectorAll('.car-dot'), function (d, k) {
+      if (k === i) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); }
+    });
+  }, true);
 
   var navEl = document.querySelector('.topnav');
   function setBarHeight() {
