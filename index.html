@@ -696,6 +696,16 @@ body.in-menu .topnav .nav-search input { height: 40px; }
 .sc-pop ul { margin: 0; padding-left: 16px; }
 .sc-pop li { margin: 4px 0; font-size: .86rem; line-height: 1.3; }
 .sc-pop > p { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bg); color: var(--muted); font-size: .82rem; }
+/* Desktop only (>=900px): mobile layout untouched */
+@media (min-width: 900px) {
+  .topnav { padding-left: max(16px, calc((100vw - 1180px) / 2 + 16px)) !important; padding-right: max(16px, calc((100vw - 1180px) / 2 + 16px)) !important; }
+  .tabs { flex-wrap: wrap !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; row-gap: 8px; }
+  .items, .scs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px !important; }
+  .sc-pop { width: 100% !important; max-width: 560px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .items, .scs { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
 .cartbar, .csheet, .add, .mode:not(.mode-top) { display: none !important; }
 </style>
 <script src="thumbs.js"></script>
